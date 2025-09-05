@@ -107,7 +107,7 @@ class PPOMod:
             )
             dist.init_process_group(
                 # backend='nccl',
-                backend='gloo',
+                backend='nccl',
                 timeout=datetime.timedelta(days=1),
                 init_method=f'tcp://localhost:{self.cfg.ddp_port}',
                 rank=rank,
@@ -576,7 +576,7 @@ class PPOMod:
         printfl(f'rank {rank} / {world_size} use {self.device}')
         dist.init_process_group(
             # backend='nccl',
-            backend='gloo',
+            backend='nccl',
             timeout=datetime.timedelta(days=1),
             init_method=f'tcp://localhost:{self.cfg.ddp_port}',
             rank=rank,

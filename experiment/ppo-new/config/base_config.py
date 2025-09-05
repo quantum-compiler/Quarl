@@ -39,7 +39,7 @@ class BaseConfig:
 
     gpus: List[int] = field(
         default_factory=lambda: [
-            # 0,
+            0,
             # 1,
             # 2,
             # 3,
