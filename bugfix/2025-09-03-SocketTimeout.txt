@@ -1,0 +1,141 @@
+/Users/fengcong/miniconda3/envs/quartz/bin/python /Users/fengcong/Quarl/experiment/ppo-new/ppo.py
+/Users/fengcong/Quarl/experiment/ppo-new/ppo.py:696: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main(config_path='config', config_name='config')
+/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+================ Configs ================
+mode: train
+resume: false
+resume_optimizer: true
+ckpt_path: outputs/2022-07-28/15-47-54/ckpts/iter_2.pt
+load_non_ddp_ckpt: true
+load_best_info: false
+best_info_dir: outputs/2022-06-26/08-45-11/sync_dir
+gpus:
+- 0
+ddp_port: 23333
+omp_num_threads: 4
+seed: 98765
+wandb:
+  en: true
+  offline: false
+  entity: quartz
+  project: PPO
+gate_set:
+- h
+- cx
+- t
+- tdg
+- x
+ecc_file: ../ecc_set/t_tdg_ecc.json
+no_increase: false
+include_nop: true
+num_gate_types: 40
+input_graphs:
+- name: barenco_tof_3
+  path: ../circs/t_tdg_circs/barenco_tof_3.qasm
+gnn_type: QGNN
+gate_type_embed_dim: 16
+gnn_num_layers: 4
+gnn_hidden_dim: 128
+gnn_output_dim: 128
+gin_num_mlp_layers: 2
+gin_learn_eps: false
+gin_neighbor_pooling_type: sum
+gin_graph_pooling_type: none
+actor_hidden_size: 256
+critic_hidden_size: 128
+gamma: 0.95
+entropy_coeff: 0.02
+eps_clip: 0.2
+softmax_temp_en: true
+hit_rate: 0.9
+mp_start_method: fork
+obs_per_agent: 0
+cost_type: gate_count
+nop_stop: true
+invalid_reward: -1.0
+max_extra_cost: 6
+limit_total_gate_count: false
+batch_inference: true
+dyn_eps_len: true
+max_eps_len: 600
+min_eps_len: 20
+greedy_sample: false
+agent_collect: true
+agent_batch_size: 128
+subgraph_opt: true
+xfer_pred_layers: 1
+max_iterations: 100000000
+num_eps_per_iter: 64
+mini_batch_size: 3840
+k_epochs: 25
+lr_gnn: 0.0003
+lr_actor: 0.0003
+lr_critic: 0.0005
+lr_scheduler: none
+lr_start_factor: 0.1
+lr_warmup_epochs: 50
+update_policy_interval: 1
+save_ckpt_interval: 1
+time_budget: ''
+wandb_run_name_suffix: ''
+best_graph_output_dir: best_graphs
+output_full_seq: false
+full_seq_path: ''
+vmem_perct_limit: 70.0
+
+output_dir : /Users/fengcong/Quarl/experiment/ppo-new/outputs/2025-09-03/21-23-22
+=========================================
+spawning 1 processes...
+/Users/fengcong/Quarl/experiment/ppo-new/ppo.py:696: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatability version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main(config_path='config', config_name='config')
+/Users/fengcong/Quarl/experiment/ppo-new/qtz.py:45: UserWarning: enum class GateType not importable from CCore. You are probably using a cpdef enum declared in a .pxd file that does not have a .py  or .pyx file.
+  quartz_context = quartz.QuartzContext(
+/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:602: UserWarning: You are using a Backend <class 'torch.distributed.distributed_c10d.ProcessGroupGloo'> as a ProcessGroup. This usage is deprecated since PyTorch 2.0. Please use a public API of PyTorch Distributed instead.
+  warnings.warn(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/Users/fengcong/Quarl/experiment/ppo-new/ppo.py", line 714, in main
+    mp.spawn(
+  File "/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 246, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 202, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 163, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException:
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/multiprocessing/spawn.py", line 74, in _wrap
+    fn(i, *args)
+  File "/Users/fengcong/Quarl/experiment/ppo-new/ppo.py", line 101, in init_process
+    rpc.init_rpc(
+  File "/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/distributed/rpc/__init__.py", line 200, in init_rpc
+    _init_rpc_backend(backend, store, name, rank, world_size, rpc_backend_options)
+  File "/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/distributed/rpc/__init__.py", line 233, in _init_rpc_backend
+    rpc_agent = backend_registry.init_backend(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/distributed/rpc/backend_registry.py", line 104, in init_backend
+    return backend.value.init_backend_handler(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/distributed/rpc/backend_registry.py", line 353, in _tensorpipe_init_backend_handler
+    api._init_rpc_states(agent)
+  File "/Users/fengcong/miniconda3/envs/quartz/lib/python3.11/site-packages/torch/distributed/rpc/api.py", line 119, in _init_rpc_states
+    _set_and_start_rpc_agent(agent)
+RuntimeError: Socket Timeout
+
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+
+进程已结束，退出代码为 1

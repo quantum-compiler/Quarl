@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import datetime
 import json
 import math
 import os
@@ -23,7 +24,7 @@ from icecream import ic  # type: ignore
 from IPython import embed  # type: ignore
 from model.actor_critic import ActorCritic
 from natsort import natsorted
-from numpy import str0
+# from numpy import str0
 from tester import Tester
 from torch.distributions import Categorical
 from torch.nn.parallel import DistributedDataParallel as DDP
@@ -44,7 +45,7 @@ class PPOMod:
             self.wandb_mode = 'offline'
         elif cfg.wandb.en is False:
             self.wandb_mode = 'disabled'
-        wandb.require("service")
+        # wandb.require("service")
         wandb.setup()
         self.print_cfg()
 
@@ -76,6 +77,7 @@ class PPOMod:
 
     def init_process(self, rank: int, ddp_processes: int, obs_processes: int) -> None:
         seed_all(self.cfg.seed + rank)
+        os.environ['HYDRA_FULL_ERROR'] = '1'
         """init Quartz for each process"""
         self.init_quartz_context_func()
 
@@ -104,7 +106,9 @@ class PPOMod:
                 rpc_backend_options=rpc_backend_options,
             )
             dist.init_process_group(
-                backend='nccl',
+                # backend='nccl',
+                backend='gloo',
+                timeout=datetime.timedelta(days=1),
                 init_method=f'tcp://localhost:{self.cfg.ddp_port}',
                 rank=rank,
                 world_size=ddp_processes,
@@ -571,7 +575,9 @@ class PPOMod:
         torch.cuda.set_device(self.device)
         printfl(f'rank {rank} / {world_size} use {self.device}')
         dist.init_process_group(
-            backend='nccl',
+            # backend='nccl',
+            backend='gloo',
+            timeout=datetime.timedelta(days=1),
             init_method=f'tcp://localhost:{self.cfg.ddp_port}',
             rank=rank,
             world_size=world_size,

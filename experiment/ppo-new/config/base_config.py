@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List
+from typing import List, Callable
 
 from omegaconf import MISSING, OmegaConf  # Do not confuse with dataclass.MISSING
 
@@ -39,17 +39,17 @@ class BaseConfig:
 
     gpus: List[int] = field(
         default_factory=lambda: [
-            0,
-            1,
-            2,
-            3,
+            # 0,
+            # 1,
+            # 2,
+            # 3,
         ]
     )
     ddp_port: int = 23333
-    omp_num_threads: int = 4
+    omp_num_threads: int = 1
 
     seed: int = 98765
-    wandb: WandbConfig = WandbConfig()
+    wandb: WandbConfig = field(default_factory=lambda : WandbConfig())
 
     # quartz
     gate_set: List[str] = field(
@@ -58,6 +58,7 @@ class BaseConfig:
             'cx',
             't',
             'tdg',
+            'x'
         ]
     )
     ecc_file: str = '../ecc_set/t_tdg_ecc.json'
@@ -68,7 +69,7 @@ class BaseConfig:
         default_factory=lambda: [
             InputGraph(
                 'barenco_tof_3',
-                '../t_tdg_circs/barenco_tof_3.qasm',
+                '../circs/t_tdg_circs/barenco_tof_3.qasm',
             ),
         ]
     )
@@ -94,7 +95,7 @@ class BaseConfig:
     hit_rate: float = 0.9
 
     # multiprocessing
-    mp_start_method: str = 'spawn'  # fork
+    mp_start_method: str = 'fork'  # fork
     obs_per_agent: int = 0
 
     # exp collection
@@ -138,7 +139,7 @@ class BaseConfig:
 
 @dataclass
 class TestConfig(BaseConfig):
-    wandb: WandbConfig = WandbConfig(False)
+    wandb: WandbConfig = field(default_factory=lambda : WandbConfig(False))
     topk: int = 3
     mode: str = 'test'
     resume: bool = True
@@ -152,7 +153,7 @@ class TestConfig(BaseConfig):
 
 @dataclass
 class ConvertConfig(BaseConfig):
-    wandb: WandbConfig = WandbConfig(False)
+    wandb: WandbConfig = field(default_factory=lambda : WandbConfig(False))
     mode: str = 'convert'
     resume: bool = True
     ckpt_output_dir: str = '.'

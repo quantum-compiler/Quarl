@@ -94,7 +94,7 @@ def get_cost(graph: quartz.PyGraph, tp: CostType) -> int:
     elif tp is CostType.depth_2_gc:
         return 2 * graph.depth + graph.gate_count
     else:
-        raise NotImplementedError(f'Unexpected CostType {tp} ({tp.__class__()})')
+        raise NotImplementedError(f'Unexpected CostType {tp} ({tp.__class__})')
 
 
 def get_agent_name(agent_id: int) -> str:

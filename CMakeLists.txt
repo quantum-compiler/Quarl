@@ -25,7 +25,7 @@ message(STATUS "Python library directories: ${Python_LIBRARY_DIRS}")
 link_directories(${Python_LIBRARY_DIRS})
 
 # pybind11
-execute_process(COMMAND ${Python_EXECUTABLE} -m pybind11 --cmake
+execute_process(COMMAND ${Python_EXECUTABLE} -m pybind11 --cmakedir
         OUTPUT_VARIABLE pybind11_DIR OUTPUT_STRIP_TRAILING_WHITESPACE)
 find_package(pybind11 CONFIG REQUIRED)
 include_directories(${pybind11_INCLUDE_DIR})
@@ -97,7 +97,7 @@ add_library(quartz_runtime SHARED ${QUARTZ_SRCS})
 
 target_compile_features(quartz_runtime PUBLIC cxx_std_17)
 
-target_link_libraries(quartz_runtime ${QUARTZ_LINK_LIBS})
+target_link_libraries(quartz_runtime PRIVATE ${QUARTZ_LINK_LIBS})
 
 target_include_directories(quartz_runtime
         PUBLIC ${PROJECT_SOURCE_DIR}/src)
