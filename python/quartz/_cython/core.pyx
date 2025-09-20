@@ -22,7 +22,7 @@ from libcpp.vector cimport vector
 import ctypes
 from enum import Enum
 
-import dgl
+# import dgl
 import torch
 
 ctypedef GraphXfer* GraphXfer_ptr
@@ -528,33 +528,33 @@ cdef class PyGraph:
             edges.append(e)
         return edges
 
-    def to_dgl_graph(self):
-        edges = self.all_edges()
-        src_id = []
-        dst_id = []
-        src_idx = []
-        dst_idx = []
-
-        for e in edges:
-            src_id.append(e[0])
-            dst_id.append(e[1])
-            src_idx.append(e[2])
-            dst_idx.append(e[3])
-        src_id2 = src_id + dst_id
-        dst_id2 = dst_id + src_id
-        src_idx2 = src_idx + dst_idx
-        dst_idx2 = dst_idx + src_idx
-        reverse = [0] * len(src_id) + [1] * len(src_id)
-
-        g = dgl.graph((torch.tensor(src_id2), torch.tensor(dst_id2)))
-        g.edata['src_idx'] = torch.tensor(src_idx2, dtype=torch.int32)
-        g.edata['dst_idx'] = torch.tensor(dst_idx2, dtype=torch.int32)
-        g.edata['reversed'] = torch.tensor(reverse, dtype=torch.int32)
-
-        node_gate_tp = [node.gate_tp for node in self.nodes]
-        g.ndata['gate_type'] = torch.tensor(node_gate_tp, dtype=torch.int32)
-
-        return g
+    # def to_dgl_graph(self):
+    #     edges = self.all_edges()
+    #     src_id = []
+    #     dst_id = []
+    #     src_idx = []
+    #     dst_idx = []
+    #
+    #     for e in edges:
+    #         src_id.append(e[0])
+    #         dst_id.append(e[1])
+    #         src_idx.append(e[2])
+    #         dst_idx.append(e[3])
+    #     src_id2 = src_id + dst_id
+    #     dst_id2 = dst_id + src_id
+    #     src_idx2 = src_idx + dst_idx
+    #     dst_idx2 = dst_idx + src_idx
+    #     reverse = [0] * len(src_id) + [1] * len(src_id)
+    #
+    #     g = dgl.graph((torch.tensor(src_id2), torch.tensor(dst_id2)))
+    #     g.edata['src_idx'] = torch.tensor(src_idx2, dtype=torch.int32)
+    #     g.edata['dst_idx'] = torch.tensor(dst_idx2, dtype=torch.int32)
+    #     g.edata['reversed'] = torch.tensor(reverse, dtype=torch.int32)
+    #
+    #     node_gate_tp = [node.gate_tp for node in self.nodes]
+    #     g.ndata['gate_type'] = torch.tensor(node_gate_tp, dtype=torch.int32)
+    #
+    #     return g
 
     def get_available_xfers_matrix(self, *, context):
         rows, cols = (self.num_nodes, context.num_xfers)

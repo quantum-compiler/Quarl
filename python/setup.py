@@ -41,7 +41,7 @@ def config_cython():
                         # os.path.join(user_home_path, "usr_local/lib"),
                     ],
                     extra_compile_args=["-std=c++17"],
-                    extra_link_args=[],
+                    extra_link_args=["-rpath", "/usr/local/lib"], # For macOS.
                     language="c++",
                 )
             )

@@ -14,8 +14,8 @@ CKPT=nam_iter_100.pt
 BS=3200
 CIRC=barenco_tof_3
 
-python ppo.py c=ibm_ft c.resume=true c.ddp_port=23343 \
-    c.ckpt_path=ckpts/${CKPT} c.mini_batch_size=${BS} 'c.gpus=[0,1,2,3]' \
+torchrun --nnodes 1 --nproc_per_node 1 ppo.py c=ibm_ft c.resume=true c.ddp_port=23343 \
+    c.ckpt_path=ckpts/${CKPT} c.mini_batch_size=${BS} 'c.gpus=[]' \
     'c.input_graphs=[{ name: "'${CIRC}'", path: "../circs/ibm_circs/'${CIRC}'.qasm" }]' \
     c.time_budget='24:00:00' \
     c.k_epochs=20 c.lr_scheduler=linear c.num_eps_per_iter=64 c.max_eps_len=600 \
